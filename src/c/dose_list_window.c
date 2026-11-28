@@ -51,7 +51,7 @@ static void build_rows(uint8_t skip_med_index, time_t skip_after) {
         bool due = unmarked && now - last < DUE_SECS;
         s_rows[s_row_count++] = (DoseRow){
             .med_index = i,
-            .dose_time = unmarked ? last : med_list_next_dose_time(med, base),
+            .dose_time = unmarked ? last : dose_log_next_open(i, med, base),
             .missed    = unmarked && !due,
             .due       = due,
         };
